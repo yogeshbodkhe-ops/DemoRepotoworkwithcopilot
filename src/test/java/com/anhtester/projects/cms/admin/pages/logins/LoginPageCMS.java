@@ -82,6 +82,18 @@ public class LoginPageCMS extends CommonPageCMS {
         verifyElementVisible(messageAccDoesNotExist, "Password is failed but valid is NOT displayed.");
     }
 
+    public void loginFailWithEmailExceedsMaxLength(String email) {
+        openLoginPage();
+        sleep(2);
+        setText(inputEmail, email);
+        clickElement(buttonSubmitLogin);
+        waitForPageLoaded();
+        sleep(1);
+        // Email exceeding 254 chars (RFC 5321 limit) should be rejected — either by
+        // HTML5 field truncation or a server-side validation notification.
+        verifyElementVisible(messageAccDoesNotExist, "No error shown for email exceeding maximum length.");
+    }
+
     public void loginSuccessWithCustomerAccount(String email, String password) {
         openLoginPage();
         sleep(2);

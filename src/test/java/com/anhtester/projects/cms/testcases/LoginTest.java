@@ -5,6 +5,7 @@ import com.anhtester.constants.FrameworkConstants;
 import com.anhtester.helpers.ExcelHelpers;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.testng.annotations.Test;
 
 @Epic("Regression Test CMS")
@@ -44,7 +45,16 @@ public class LoginTest extends BaseTest {
         getLoginPageCMS().loginSuccessWithCustomerAccount(excel.getCellData(4, "email"), excel.getCellData(4, "password"));
     }
 
-//    @Test(priority = 6)
+    // Covers GitHub Issue #1 — email field has no max-length boundary test
+    @Test(priority = 6)
+    public void TC_LoginFailWithEmailExceedsMaxLength() {
+        // RFC 5321 defines 254 as the maximum valid email length; 255+ should be rejected
+        String localPart = RandomStringUtils.randomAlphabetic(245);
+        String oversizedEmail = localPart + "@test.com"; // total length = 254 + 1 = 255 chars
+        getLoginPageCMS().loginFailWithEmailExceedsMaxLength(oversizedEmail);
+    }
+
+//    @Test(priority = 7)
 //    public void TC_LoginSuccessAdminPage() {
 //        excel = new ExcelHelpers();
 //        excel.setExcelFile(FrameworkConstants.EXCEL_CMS_LOGIN, "Login");
